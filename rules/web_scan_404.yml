@@ -1,0 +1,13 @@
+id: WEB_SCAN_404
+name: Web Scan (404 Burst)
+enabled: true
+severity: medium
+confidence: 0.6
+summary: "High volume of 404 responses from one IP (possible scanning)"
+match:
+  source: web
+  event_type: http_not_found
+  group_by: src_ip
+  condition:
+    within_minutes: 5
+    count_gte: 12

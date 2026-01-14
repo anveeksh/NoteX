@@ -1,0 +1,13 @@
+id: SSH_BRUTE_FORCE
+name: SSH Brute Force
+enabled: true
+severity: high
+confidence: 0.65
+summary: "Multiple failed SSH logins from the same IP in a short time window"
+match:
+  source: ssh
+  event_type: auth_fail
+  group_by: src_ip
+  condition:
+    within_minutes: 5
+    count_gte: 10

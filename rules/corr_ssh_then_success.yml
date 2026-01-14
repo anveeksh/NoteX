@@ -1,0 +1,11 @@
+id: CORR_SSH_BRUTEFORCE_THEN_SUCCESS
+name: Correlate SSH Brute Force -> Success
+enabled: true
+severity: critical
+confidence: 0.9
+summary: "Possible account compromise: brute force followed by successful SSH login"
+match:
+  type: correlation
+  condition:
+    within_minutes: 10
+    fail_count_gte: 10
